@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Project Manager Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= AUTH ================= -->
+<div class="auth-container" id="authContainer">
+    <div class="auth-box">
+        <h2 id="authTitle">Sign In</h2>
+
+        <form id="authForm">
+            <input type="text" id="username" placeholder="Username" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <button type="submit">Submit</button>
+        </form>
+
+        <p id="toggleAuth">Don't have an account? 
+            <span onclick="toggleAuth()">Register</span>
+        </p>
+    </div>
+</div>
+
+<!-- ================= DASHBOARD ================= -->
+<div class="dashboard" id="dashboard">
+
+    <div class="sidebar">
+        <h2>ProjectPro</h2>
+        <button onclick="showSection('dashboardSection')">Dashboard</button>
+        <button onclick="showSection('projectsSection')">Projects</button>
+        <button onclick="showSection('reportsSection')">Reports</button>
+        <button onclick="showSection('settingsSection')">Settings</button>
+        <button onclick="logout()">Logout</button>
+    </div>
+
+    <div class="main">
+
+        <!-- Dashboard -->
+        <div class="cards">
+            <div class="card" id="totalProjects">Total Projects: 0</div>
+            <div class="card" id="completedProjects">Completed: 0</div>
+            <div class="card" id="pendingProjects">Pending: 0</div>
+        </div>
+
+        <!-- Projects -->
+       <!-- Projects -->
+        <div id="projectsSection" class="section">
+            <h1>Projects</h1>
+
+            <div class="add-project">
+                <input type="text" id="newProjectName" placeholder="Enter Project Name">
+                <select id="projectStatus">
+                    <option value="Pending">Pending</option>
+                    <option value="Completed">Completed</option>
+                </select>
+                <button onclick="addProject()">Add Project</button>
+            </div>
+
+            <div class="project-grid" id="projectGrid"></div>
+        </div>
+
+
+        <!-- Reports -->
+        <div id="reportsSection" class="section">
+            <h1>Reports</h1>
+            <p>📊 Monthly Productivity: 85%</p>
+            <p>📈 Growth Rate: +22%</p>
+            <p>⏳ Avg Completion Time: 3 days</p>
+        </div>
+
+        <!-- Settings -->
+        <div id="settingsSection" class="section">
+            <h1>Settings</h1>
+
+            <div class="settings-box">
+                <h3>Profile Settings</h3>
+                <input type="text" id="profileName" placeholder="Full Name">
+                <input type="email" id="profileEmail" placeholder="Email">
+                <button onclick="saveProfile()">Save Profile</button>
+            </div>
+
+            <div class="settings-box">
+                <h3>Notification Settings</h3>
+                <label>
+                    <input type="checkbox" id="emailNotify">
+                    Email Notifications
+                </label>
+                <br>
+                <label>
+                    <input type="checkbox" id="smsNotify">
+                    SMS Notifications
+                </label>
+                <br><br>
+                <button onclick="saveNotifications()">Save Notifications</button>
+            </div>
+        </div>
+
+        <footer>
+            © 2026 ProjectPro Dashboard | Designed by You 🚀
+        </footer>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
